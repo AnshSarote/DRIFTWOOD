@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://ceskn0y4dkosn" path="res://player/Player.png" id="2_rkbax"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i3pqv"]
+size = Vector2(15, 22)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rkbax"]
 atlas = ExtResource("2_rkbax")
@@ -295,14 +296,13 @@ motion_mode = 1
 script = ExtResource("1_rkbax")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=472407785]
+position = Vector2(0.5, -1)
 shape = SubResource("RectangleShape2D_i3pqv")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=764471284]
 texture_filter = 1
+position = Vector2(0, 1)
 sprite_frames = SubResource("SpriteFrames_1so5t")
 animation = &"walk_right"
 autoplay = "idle_front"
 frame_progress = 0.4546709
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=240424234]
-zoom = Vector2(2.5, 2.5)

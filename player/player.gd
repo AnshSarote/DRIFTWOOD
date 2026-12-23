@@ -1,29 +1,38 @@
+
 extends CharacterBody2D
 
+# Movement settings
 @export var speed: float = 150.0
 
+# Player sprite and facing direction
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
-
 var facing: Vector2 = Vector2.DOWN
 
+
 func _physics_process(_delta: float) -> void:
+	# Get movement input
 	var direction = Input.get_vector("LEFT", "RIGHT", "UP", "DOWN")
 
 	velocity = direction * speed
 
+	# Remember the last facing direction
 	if direction != Vector2.ZERO:
 		facing = direction
 
+	# Handle horizontal animations
 	if abs(facing.x) > abs(facing.y):
 		sprite.flip_h = facing.x < 0
 		sprite.play("walk_right" if direction != Vector2.ZERO else "idle_right")
 
+	# Handle upward animations
 	elif facing.y < 0:
 		sprite.flip_h = false
 		sprite.play("walk_back" if direction != Vector2.ZERO else "idle_back")
 
+	# Handle downward animations
 	else:
 		sprite.flip_h = false
 		sprite.play("walk_front" if direction != Vector2.ZERO else "idle_front")
 
+	# Apply movement and collision
 	move_and_slide()
