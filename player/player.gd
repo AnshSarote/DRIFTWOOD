@@ -5,7 +5,7 @@ extends CharacterBody2D
 var facing: Vector2 = Vector2.DOWN
 
 func _physics_process(_delta: float) -> void:
-	var direction: Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	var direction: Vector2 = Input.get_vector("LEFT", "RIGHT", "UP", "DOWN")
 	velocity = direction * speed
 
 	if direction != Vector2.ZERO:
