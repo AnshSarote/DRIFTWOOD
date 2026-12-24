@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cakjkr6lrw6uy"]
+
+[ext_resource type="Texture2D" uid="uid://d302s2epsyyuo" path="res://assets/Trees/OAK_TREE/Oak Tree_1.png" id="1_yt853"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c8hp8"]
+size = Vector2(7, 21)
+
+[node name="Oak_Tree_1" type="StaticBody2D" unique_id=274300481]
+
+[node name="OakTree2" type="Sprite2D" parent="." unique_id=1592043974]
+position = Vector2(100, 67)
+texture = ExtResource("1_yt853")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=638826495]
+position = Vector2(100, 70.5)
+shape = SubResource("RectangleShape2D_c8hp8")

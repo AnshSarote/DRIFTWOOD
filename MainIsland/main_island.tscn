@@ -1,7 +1,8 @@
 [gd_scene format=4 uid="uid://bjxkfgrhfnhd3"]
 
-[ext_resource type="Texture2D" uid="uid://diddnt1lqdvwd" path="res://assets/Environment/Tileset.PNG" id="1_gov3a"]
+[ext_resource type="Texture2D" uid="uid://diddnt1lqdvwd" path="res://assets/Tilesets/Tileset.PNG" id="1_gov3a"]
 [ext_resource type="PackedScene" uid="uid://dq5yl2a22y75i" path="res://player/player.tscn" id="2_c8hp8"]
+[ext_resource type="PackedScene" uid="uid://cakjkr6lrw6uy" path="res://assets/Trees/OAK_TREE/oak_tree_1.tscn" id="3_c8hp8"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6erbd"]
 texture = ExtResource("1_gov3a")
@@ -286,3 +287,35 @@ position = Vector2(372, 298)
 
 [node name="Camera2D2" type="Camera2D" parent="Player" unique_id=361234180]
 zoom = Vector2(4, 4)
+
+[node name="Trees" type="Node2D" parent="." unique_id=1492156366]
+
+[node name="Oak_Tree_1" parent="Trees" unique_id=274300481 instance=ExtResource("3_c8hp8")]
+position = Vector2(481, 241)
+
+[node name="Oak_Tree_2" parent="Trees" unique_id=78113875 instance=ExtResource("3_c8hp8")]
+position = Vector2(240, 307)
+
+[node name="Oak_Tree_3" parent="Trees" unique_id=873205002 instance=ExtResource("3_c8hp8")]
+position = Vector2(717, 263)
+
+[node name="Oak_Tree_4" parent="Trees" unique_id=2052624906 instance=ExtResource("3_c8hp8")]
+position = Vector2(617, 338)
+
+[node name="Oak_Tree_5" parent="Trees" unique_id=1203293421 instance=ExtResource("3_c8hp8")]
+position = Vector2(339, 345)
+
+[node name="Oak_Tree_6" parent="Trees" unique_id=975230633 instance=ExtResource("3_c8hp8")]
+position = Vector2(283, 163)
+
+[node name="Oak_Tree_7" parent="Trees" unique_id=1380241868 instance=ExtResource("3_c8hp8")]
+position = Vector2(153, 196)
+
+[node name="Oak_Tree_8" parent="Trees" unique_id=43674861 instance=ExtResource("3_c8hp8")]
+position = Vector2(416, 400)
+
+[node name="Oak_Tree_9" parent="Trees" unique_id=1396518915 instance=ExtResource("3_c8hp8")]
+position = Vector2(193, 394)
+
+[node name="Oak_Tree_10" parent="Trees" unique_id=905511953 instance=ExtResource("3_c8hp8")]
+position = Vector2(537, 404)
