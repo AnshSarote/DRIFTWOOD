@@ -155,7 +155,7 @@ animations = [{
 "frames": [],
 "loop": 1,
 "name": &"cutting",
-"speed": 5.0
+"speed": 8.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -310,4 +310,4 @@ position = Vector2(0, 1)
 sprite_frames = SubResource("SpriteFrames_1so5t")
 animation = &"cutting"
 autoplay = "idle_front"
-frame_progress = 0.8581322
+frame_progress = 0.40949067
