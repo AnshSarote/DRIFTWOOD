@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dqa0pjdak826h"]
+
+[ext_resource type="Script" uid="uid://cqkcv8i08jnv6" path="res://Inventory/inv_ui.gd" id="1_605em"]
+[ext_resource type="Texture2D" uid="uid://bx7k7nhdp1ne4" path="res://Inventory/inventory_ui_pack/ui_3x/panels/panel_parchment.png" id="2_ltxgc"]
+
+[node name="Inv_Ui" type="Control" unique_id=343469725]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 158.0
+offset_top = 75.0
+offset_right = -843.0
+offset_bottom = -445.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_605em")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1053079826]
+layout_mode = 0
+offset_right = 146.0
+offset_bottom = 123.0
+texture = ExtResource("2_ltxgc")
+
+[node name="GridContainer" type="GridContainer" parent="NinePatchRect" unique_id=1785182078]
+layout_mode = 0
+offset_left = 51.0
+offset_top = 38.0
+offset_right = 183.0
+offset_bottom = 185.0
+columns = 4

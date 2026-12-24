@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://2r1g1lca43it"]
+
+[ext_resource type="Texture2D" uid="uid://ck2pt0q72lqsv" path="res://Inventory/inventory_ui_pack/ui_3x/slots/slot.png" id="1_j3wrx"]
+
+[node name="inv_slot_ui" type="Panel" unique_id=1959511322]
+self_modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(10, 10)
+custom_maximum_size = Vector2(30, 30)
+offset_right = 29.0
+offset_bottom = 25.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=636169446]
+position = Vector2(-1, -0.5)
+scale = Vector2(0.25, 0.21249999)
+texture = ExtResource("1_j3wrx")
+centered = false

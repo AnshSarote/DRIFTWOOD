@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://duc46h60hvpgv" path="res://player/player.gd" id="1_rkbax"]
 [ext_resource type="Texture2D" uid="uid://ceskn0y4dkosn" path="res://player/Player.png" id="2_rkbax"]
+[ext_resource type="PackedScene" uid="uid://dqa0pjdak826h" path="res://Inventory/inv_ui.tscn" id="3_g1dw6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i3pqv"]
 size = Vector2(15, 22)
@@ -306,3 +307,11 @@ sprite_frames = SubResource("SpriteFrames_1so5t")
 animation = &"walk_right"
 autoplay = "idle_front"
 frame_progress = 0.4546709
+
+[node name="CanvasGroup" type="CanvasGroup" parent="." unique_id=1291775282]
+
+[node name="Inv_Ui" parent="CanvasGroup" unique_id=343469725 instance=ExtResource("3_g1dw6")]
+offset_left = -71.0
+offset_top = -147.0
+offset_right = -71.0
+offset_bottom = -147.0

@@ -1,5 +1,7 @@
 
 extends CharacterBody2D
+#inventory export
+@export var inv : Inv
 
 # Movement settings
 @export var speed: float = 150.0
