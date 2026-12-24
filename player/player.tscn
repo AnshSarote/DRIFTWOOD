@@ -152,6 +152,11 @@ region = Rect2(160, 128, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_1so5t"]
 animations = [{
+"frames": [],
+"loop": 1,
+"name": &"cutting",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_rkbax")
@@ -303,6 +308,6 @@ shape = SubResource("RectangleShape2D_i3pqv")
 texture_filter = 1
 position = Vector2(0, 1)
 sprite_frames = SubResource("SpriteFrames_1so5t")
-animation = &"walk_right"
+animation = &"cutting"
 autoplay = "idle_front"
-frame_progress = 0.4546709
+frame_progress = 0.8581322
