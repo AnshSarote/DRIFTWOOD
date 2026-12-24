@@ -10,10 +10,10 @@ config_version=5
 
 [application]
 
-config/name="collabgame"
-run/main_scene="uid://dq5yl2a22y75i"
+config/name="Driftwood"
+run/main_scene="uid://bjxkfgrhfnhd3"
 config/features=PackedStringArray("4.8", "Mobile")
-config/icon="res://icon.svg"
+config/icon="uid://x4vvau7o3hcb"
 
 [display]
 
