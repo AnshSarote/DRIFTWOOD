@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://ck2pt0q72lqsv" path="res://Inventory/inventory_ui_pack/ui_3x/slots/slot.png" id="1_fuw77"]
 [ext_resource type="Script" uid="uid://bd0fl8nmxnywt" path="res://Inventory/UI/SlotUI/slot_ui.gd" id="2_gr21t"]
+[ext_resource type="Texture2D" uid="uid://bdoca5c3w2x5u" path="res://Inventory/inventory_ui_pack/ui_3x/slots/slot_selected.png" id="3_gr21t"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_o6avf"]
 texture = ExtResource("1_fuw77")
@@ -23,3 +24,11 @@ layout_mode = 2
 size_flags_vertical = 1
 horizontal_alignment = 2
 vertical_alignment = 2
+
+[node name="Selection" type="TextureRect" parent="." unique_id=1333398443]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_gr21t")
+expand_mode = 1
+stretch_mode = 5

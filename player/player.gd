@@ -14,7 +14,10 @@ var facing: Vector2 = Vector2.DOWN
 var equipped: EquipableData
 
 func _ready() -> void:
-	inventory = inventory.duplicate_deep() 
+	inventory = inventory.duplicate_deep()
+
+	inventory_ui.hotbar_item_selected.connect(_on_hotbar_item_selected)
+
 	inventory_ui.set_inventory(inventory)
 	
 func _physics_process(_delta: float) -> void:
@@ -49,3 +52,6 @@ func _physics_process(_delta: float) -> void:
 func use_equipped() -> void:
 	if equipped:
 		equipped.use(self)
+
+func _on_hotbar_item_selected(item: ItemData) -> void:
+	equipped = item as EquipableData
