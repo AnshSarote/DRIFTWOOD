@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://baq3ngoy1a7yh"]
 
-[ext_resource type="Script" uid="uid://brk64xjk8xjr7" path="res://Inventory/inventory_ui.gd" id="1_se627"]
-[ext_resource type="PackedScene" uid="uid://dlc7fcq2cro34" path="res://Inventory/slot_ui.tscn" id="2_o6avf"]
-[ext_resource type="Texture2D" uid="uid://bx7k7nhdp1ne4" path="res://Inventory/inventory_ui_pack/ui_3x/panels/panel_parchment.png" id="3_6gduq"]
+[ext_resource type="Script" uid="uid://brk64xjk8xjr7" path="res://Inventory/UI/InventoryUI/inventory_ui.gd" id="1_ns2pk"]
+[ext_resource type="PackedScene" uid="uid://dlc7fcq2cro34" path="res://Inventory/UI/SlotUI/slot_ui.tscn" id="2_6tttq"]
+[ext_resource type="Texture2D" uid="uid://bx7k7nhdp1ne4" path="res://Inventory/inventory_ui_pack/ui_3x/panels/panel_parchment.png" id="3_713l8"]
 
 [node name="InventoryUI" type="CanvasLayer" unique_id=1266822191]
-script = ExtResource("1_se627")
-slot_scene = ExtResource("2_o6avf")
+script = ExtResource("1_ns2pk")
+slot_scene = ExtResource("2_6tttq")
 
 [node name="Window" type="NinePatchRect" parent="." unique_id=1044064204]
 visible = false
@@ -21,7 +21,7 @@ offset_right = 132.0
 offset_bottom = 132.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("3_6gduq")
+texture = ExtResource("3_713l8")
 patch_margin_left = 30
 patch_margin_top = 30
 patch_margin_right = 30

@@ -1,17 +1,17 @@
 [gd_scene format=3 uid="uid://dlc7fcq2cro34"]
 
-[ext_resource type="Script" uid="uid://bd0fl8nmxnywt" path="res://Inventory/slot_ui.gd" id="1_6gh82"]
-[ext_resource type="Texture2D" uid="uid://ck2pt0q72lqsv" path="res://Inventory/inventory_ui_pack/ui_3x/slots/slot.png" id="1_ijdkb"]
+[ext_resource type="Texture2D" uid="uid://ck2pt0q72lqsv" path="res://Inventory/inventory_ui_pack/ui_3x/slots/slot.png" id="1_fuw77"]
+[ext_resource type="Script" uid="uid://bd0fl8nmxnywt" path="res://Inventory/UI/SlotUI/slot_ui.gd" id="2_gr21t"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_o6avf"]
-texture = ExtResource("1_ijdkb")
+texture = ExtResource("1_fuw77")
 
 [node name="SlotUI" type="PanelContainer" unique_id=774423532]
 custom_minimum_size = Vector2(48, 48)
 offset_right = 40.0
 offset_bottom = 40.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_o6avf")
-script = ExtResource("1_6gh82")
+script = ExtResource("2_gr21t")
 
 [node name="Icon" type="TextureRect" parent="." unique_id=53845780]
 layout_mode = 2

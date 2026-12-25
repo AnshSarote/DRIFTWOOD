@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c8p4bx556jdeq"]
 
-[ext_resource type="Script" uid="uid://ondxgpexcmir" path="res://Inventory/item_pickup.gd" id="1_4sn25"]
+[ext_resource type="Script" uid="uid://ondxgpexcmir" path="res://Inventory/Pickups/item_pickup.gd" id="1_4sn25"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_mf2aw"]
 
