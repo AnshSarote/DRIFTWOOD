@@ -1,9 +1,0 @@
-[gd_resource type="Resource" script_class="Inv" format=3 uid="uid://clxwokg5jciyk"]
-
-[ext_resource type="Resource" uid="uid://dgm47d1o6pho3" path="res://Inventory/items/wood1.tres" id="1_u4l7u"]
-[ext_resource type="Script" uid="uid://cmxe84mnl17er" path="res://inventory.gd" id="2_noluh"]
-
-[resource]
-script = ExtResource("2_noluh")
-items = [ExtResource("1_u4l7u"), null, null, null, null, null]
-metadata/_custom_type_script = "uid://cmxe84mnl17er"

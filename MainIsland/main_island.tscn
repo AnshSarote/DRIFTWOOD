@@ -1,9 +1,10 @@
 [gd_scene format=4 uid="uid://bjxkfgrhfnhd3"]
 
 [ext_resource type="Texture2D" uid="uid://diddnt1lqdvwd" path="res://assets/Tilesets/Tileset.PNG" id="1_gov3a"]
+[ext_resource type="PackedScene" uid="uid://c8p4bx556jdeq" path="res://Inventory/item_pickup.tscn" id="1_u58h0"]
 [ext_resource type="PackedScene" uid="uid://dq5yl2a22y75i" path="res://player/player.tscn" id="2_c8hp8"]
+[ext_resource type="Resource" uid="uid://dfudi6sg5gu3o" path="res://Inventory/wood.tres" id="2_twpu1"]
 [ext_resource type="PackedScene" uid="uid://cakjkr6lrw6uy" path="res://assets/Trees/OAK_TREE/oak_tree_1.tscn" id="3_c8hp8"]
-[ext_resource type="Resource" uid="uid://clxwokg5jciyk" path="res://Inventory/player_inv.tres" id="3_pjpff"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6erbd"]
 texture = ExtResource("1_gov3a")
@@ -315,9 +316,13 @@ position = Vector2(193, 394)
 [node name="Oak_Tree_10" parent="Trees" unique_id=905511953 instance=ExtResource("3_c8hp8")]
 position = Vector2(536, 401)
 
+[node name="ItemPickup" parent="." unique_id=551439549 instance=ExtResource("1_u58h0")]
+position = Vector2(533.99994, 519.99994)
+item = ExtResource("2_twpu1")
+amount = 5
+
 [node name="Player" parent="." unique_id=528392891 instance=ExtResource("2_c8hp8")]
 position = Vector2(391, 384)
-inv = ExtResource("3_pjpff")
 
 [node name="Camera2D2" type="Camera2D" parent="Player" unique_id=361234180]
 position = Vector2(2, -6)

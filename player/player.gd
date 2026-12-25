@@ -1,7 +1,5 @@
 
 extends CharacterBody2D
-#inventory export
-@export var inv : Inv
 
 # Movement settings
 @export var speed: float = 150.0
@@ -10,7 +8,15 @@ extends CharacterBody2D
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 var facing: Vector2 = Vector2.DOWN
 
+# Inventory Variables
+@export var inventory: Inventory
+@onready var inventory_ui: InventoryUI = $InventoryUI
+var equipped: EquipableData
 
+func _ready() -> void:
+	inventory = inventory.duplicate_deep() 
+	inventory_ui.set_inventory(inventory)
+	
 func _physics_process(_delta: float) -> void:
 	# Get movement input
 	var direction = Input.get_vector("LEFT", "RIGHT", "UP", "DOWN")
@@ -38,3 +44,8 @@ func _physics_process(_delta: float) -> void:
 
 	# Apply movement and collision
 	move_and_slide()
+
+# equip item from inventory
+func use_equipped() -> void:
+	if equipped:
+		equipped.use(self)
