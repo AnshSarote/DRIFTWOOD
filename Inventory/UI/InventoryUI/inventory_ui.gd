@@ -2,6 +2,9 @@
 class_name InventoryUI
 extends CanvasLayer
 
+const HAND_CURSOR = preload("res://Inventory/inventory_ui_pack/ui_3x/cursors/cursor_hand.png")
+const GRAB_CURSOR = preload("res://Inventory/inventory_ui_pack/ui_3x/cursors/cursor_grab.png")
+
 signal hotbar_item_selected(item: ItemData)
 
 @export var slot_scene: PackedScene
@@ -14,9 +17,50 @@ var inventory: Inventory
 var hotbar_slots: Array[SlotUI] = []
 var selected_slot: int = 0
 
+var small_hand_cursor: ImageTexture
+var small_grab_cursor: ImageTexture
+
 
 func _ready() -> void:
 	window.hide()
+
+	small_hand_cursor = resize_cursor(HAND_CURSOR)
+	small_grab_cursor = resize_cursor(GRAB_CURSOR)
+
+
+func _process(_delta: float) -> void:
+	if not window.visible:
+		return
+
+	if get_viewport().gui_is_dragging():
+		Input.set_custom_mouse_cursor(
+			small_grab_cursor,
+			Input.CURSOR_ARROW,
+			Vector2(9, 2)
+		)
+	else:
+		Input.set_custom_mouse_cursor(
+			small_hand_cursor,
+			Input.CURSOR_ARROW,
+			Vector2(9, 2)
+		)
+
+
+func resize_cursor(texture: Texture2D) -> ImageTexture:
+	var image := texture.get_image()
+	image.resize(30, 30, Image.INTERPOLATE_NEAREST)
+	return ImageTexture.create_from_image(image)
+
+
+func set_inventory_cursor(active: bool) -> void:
+	if active:
+		Input.set_custom_mouse_cursor(
+			small_hand_cursor,
+			Input.CURSOR_ARROW,
+			Vector2(9, 2)
+		)
+	else:
+		Input.set_custom_mouse_cursor(null)
 
 
 func set_inventory(new_inventory: Inventory) -> void:
@@ -24,17 +68,20 @@ func set_inventory(new_inventory: Inventory) -> void:
 		inventory.changed.disconnect(_refresh)
 
 	inventory = new_inventory
+	inventory.slots.resize(20)
 
-	# Create the inventory slots
+	# Create upper inventory slots.
 	for child in grid.get_children():
 		grid.remove_child(child)
 		child.queue_free()
 
-	for i in inventory.slots.size():
+	for i in range(4, inventory.slots.size()):
 		var slot := slot_scene.instantiate() as SlotUI
+		slot.set_slot_index(i, false)
+		slot.drop_requested.connect(_on_slot_drop_requested)
 		grid.add_child(slot)
 
-	# Create the four hotbar slots
+	# Create four hotbar slots.
 	for child in hotbar.get_children():
 		hotbar.remove_child(child)
 		child.queue_free()
@@ -43,19 +90,23 @@ func set_inventory(new_inventory: Inventory) -> void:
 
 	for i in range(mini(4, inventory.slots.size())):
 		var slot := slot_scene.instantiate() as SlotUI
+		slot.set_slot_index(i, true)
+		slot.drop_requested.connect(_on_slot_drop_requested)
 		hotbar.add_child(slot)
 		hotbar_slots.append(slot)
 
 	inventory.changed.connect(_refresh)
 	_refresh()
 
+	print("Inventory capacity: ", inventory.slots.size())
+	print("Upper inventory slots created: ", grid.get_child_count())
+
 
 func _refresh() -> void:
-	# Update the inventory display
-	for i in inventory.slots.size():
-		(grid.get_child(i) as SlotUI).show_stack(inventory.slots[i])
+	for i in grid.get_child_count():
+		var inventory_index := i + 4
+		(grid.get_child(i) as SlotUI).show_stack(inventory.slots[inventory_index])
 
-	# Update the hotbar display
 	for i in hotbar_slots.size():
 		hotbar_slots[i].show_stack(inventory.slots[i])
 
@@ -82,6 +133,7 @@ func _select_slot(index: int) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("INVENTORY"):
 		window.visible = not window.visible
+		set_inventory_cursor(window.visible)
 
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.physical_keycode:
@@ -93,3 +145,12 @@ func _unhandled_input(event: InputEvent) -> void:
 				_select_slot(2)
 			KEY_4:
 				_select_slot(3)
+
+
+func _on_slot_drop_requested(
+	from_index: int,
+	from_is_hotbar: bool,
+	to_index: int,
+	to_is_hotbar: bool
+) -> void:
+	inventory.move_slot(from_index, to_index)

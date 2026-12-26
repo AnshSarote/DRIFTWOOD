@@ -25,6 +25,7 @@ func _ready() -> void:
 	inventory_ui.hotbar_item_selected.connect(_on_hotbar_item_selected)
 
 	inventory_ui.set_inventory(inventory)
+	inventory.slots.resize(20)
 	sprite.animation_finished.connect(_on_animation_finished)
 	update_chop_area()
 	

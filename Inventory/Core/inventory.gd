@@ -42,9 +42,48 @@ func remove_item(item: ItemData, amount: int = 1) -> bool:
 	return true
 
 func move_slot(a: int, b: int) -> void:
-	var moved := slots[a]
-	slots[a] = slots[b]
-	slots[b] = moved
+	# Check that both slot indexes are valid.
+	if a < 0 or b < 0 or a >= slots.size() or b >= slots.size():
+		return
+
+	# Nothing to do if both indexes are the same.
+	if a == b:
+		return
+
+	var source: ItemStack = slots[a]
+	var destination: ItemStack = slots[b]
+
+	# Nothing to move if the source is empty.
+	if source == null:
+		return
+
+	# Move directly if the destination is empty.
+	if destination == null:
+		slots[b] = source
+		slots[a] = null
+		emit_changed()
+		return
+
+	# Merge if both slots contain the same item.
+	if source.item == destination.item:
+		var space := destination.item.max_stack - destination.quantity
+		var amount_to_move := mini(space, source.quantity)
+
+		if amount_to_move <= 0:
+			return
+
+		destination.quantity += amount_to_move
+		source.quantity -= amount_to_move
+
+		if source.quantity <= 0:
+			slots[a] = null
+
+		emit_changed()
+		return
+
+	# Swap if the items are different.
+	slots[a] = destination
+	slots[b] = source
 	emit_changed()
 	
 func copy() -> Inventory:
