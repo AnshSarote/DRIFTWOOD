@@ -4,9 +4,34 @@
 [ext_resource type="Texture2D" uid="uid://ceskn0y4dkosn" path="res://player/Player.png" id="2_rkbax"]
 [ext_resource type="Resource" uid="uid://dlardj6nr1vut" path="res://Inventory/Inventories/player_inventory.tres" id="2_yw30f"]
 [ext_resource type="PackedScene" uid="uid://baq3ngoy1a7yh" path="res://Inventory/UI/InventoryUI/inventory_ui.tscn" id="3_g1dw6"]
+[ext_resource type="Texture2D" uid="uid://bbon42tqfp5d3" path="res://player/cutting.png" id="3_qjkh3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i3pqv"]
 size = Vector2(15, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dx5ib"]
+atlas = ExtResource("3_qjkh3")
+region = Rect2(0, 47, 48, 47)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a2xo5"]
+atlas = ExtResource("3_qjkh3")
+region = Rect2(48, 47, 48, 47)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1so5t"]
+atlas = ExtResource("3_qjkh3")
+region = Rect2(0, 0, 48, 47)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_55jnj"]
+atlas = ExtResource("3_qjkh3")
+region = Rect2(48, 0, 48, 47)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_art4l"]
+atlas = ExtResource("3_qjkh3")
+region = Rect2(0, 94, 48, 47)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fjxoa"]
+atlas = ExtResource("3_qjkh3")
+region = Rect2(48, 94, 48, 47)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rkbax"]
 atlas = ExtResource("2_rkbax")
@@ -154,10 +179,38 @@ region = Rect2(160, 128, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_1so5t"]
 animations = [{
-"frames": [],
-"loop": 1,
-"name": &"cutting",
-"speed": 8.0
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dx5ib")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a2xo5")
+}],
+"loop": 0,
+"name": &"Cutting_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1so5t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_55jnj")
+}],
+"loop": 0,
+"name": &"Cutting_front",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_art4l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fjxoa")
+}],
+"loop": 0,
+"name": &"Cutting_up",
+"speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -298,6 +351,9 @@ animations = [{
 "speed": 8.0
 }]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_r6jrc"]
+radius = 4.1231055
+
 [node name="Player" type="CharacterBody2D" unique_id=528392891]
 motion_mode = 1
 script = ExtResource("1_rkbax")
@@ -311,8 +367,12 @@ shape = SubResource("RectangleShape2D_i3pqv")
 texture_filter = 1
 position = Vector2(0, 1)
 sprite_frames = SubResource("SpriteFrames_1so5t")
-animation = &"cutting"
+animation = &"Cutting_down"
 autoplay = "idle_front"
-frame_progress = 0.4546709
 
 [node name="InventoryUI" parent="." unique_id=1266822191 instance=ExtResource("3_g1dw6")]
+
+[node name="ChopArea" type="Area2D" parent="." unique_id=1606313658]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ChopArea" unique_id=82095234]
+shape = SubResource("CircleShape2D_r6jrc")

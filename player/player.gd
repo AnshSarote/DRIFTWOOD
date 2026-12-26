@@ -4,6 +4,11 @@ extends CharacterBody2D
 # Movement settings
 @export var speed: float = 150.0
 
+@export var chop_offset: float = 16.0
+
+# Player cutting trees
+@onready var chop_area: Area2D = $ChopArea
+
 # Player sprite and facing direction
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 var facing: Vector2 = Vector2.DOWN
@@ -12,6 +17,7 @@ var facing: Vector2 = Vector2.DOWN
 @export var inventory: Inventory
 @onready var inventory_ui: InventoryUI = $InventoryUI
 var equipped: EquipableData
+var is_chopping: bool = false
 
 func _ready() -> void:
 	inventory = inventory.duplicate_deep()
@@ -19,8 +25,22 @@ func _ready() -> void:
 	inventory_ui.hotbar_item_selected.connect(_on_hotbar_item_selected)
 
 	inventory_ui.set_inventory(inventory)
+	sprite.animation_finished.connect(_on_animation_finished)
+	update_chop_area()
 	
 func _physics_process(_delta: float) -> void:
+	
+	# Returning early stops movement code from overriding the "cutting" animation
+	if is_chopping:
+		velocity = Vector2.ZERO
+		move_and_slide()
+		return
+
+	if Input.is_action_just_pressed("CHOP"):
+		start_chop()
+		return
+		
+	
 	# Get movement input
 	var direction = Input.get_vector("LEFT", "RIGHT", "UP", "DOWN")
 
@@ -29,6 +49,7 @@ func _physics_process(_delta: float) -> void:
 	# Remember the last facing direction
 	if direction != Vector2.ZERO:
 		facing = direction
+		update_chop_area()
 
 	# Handle horizontal animations
 	if abs(facing.x) > abs(facing.y):
@@ -45,8 +66,17 @@ func _physics_process(_delta: float) -> void:
 		sprite.flip_h = false
 		sprite.play("walk_front" if direction != Vector2.ZERO else "idle_front")
 
+
 	# Apply movement and collision
 	move_and_slide()
+
+func update_chop_area() -> void:
+	if abs(facing.x) > abs(facing.y):
+		chop_area.position = Vector2(chop_offset * sign(facing.x), 0)
+	elif facing.y < 0:
+		chop_area.position = Vector2(0, -chop_offset)
+	else:
+		chop_area.position = Vector2(0, chop_offset)
 
 # equip item from inventory
 func use_equipped() -> void:
@@ -55,3 +85,32 @@ func use_equipped() -> void:
 
 func _on_hotbar_item_selected(item: ItemData) -> void:
 	equipped = item as EquipableData
+
+func start_chop() -> void:
+	is_chopping = true
+
+	if abs(facing.x) > abs(facing.y):
+		sprite.flip_h = facing.x < 0
+		sprite.play("Cutting_front")
+	elif facing.y < 0:
+		sprite.flip_h = false
+		sprite.play("Cutting_up")
+	else:
+		sprite.flip_h = false
+		sprite.play("Cutting_down")
+
+	# Optional: uncomment to delay the tree shake until mid-swing
+	# await get_tree().create_timer(0.15).timeout
+	hit_nearby_tree()
+
+func hit_nearby_tree() -> void:
+	for body in chop_area.get_overlapping_bodies():
+		if body.has_method("hit"):
+			body.hit(1)
+			break # Hit only one tree per swing
+
+func _on_animation_finished() -> void:
+	
+	if sprite.animation.begins_with("Cutting_"):
+		is_chopping = false
+		

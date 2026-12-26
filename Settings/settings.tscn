@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://41o3gw3xlehx"]
+
+[ext_resource type="Texture2D" uid="uid://ck2pt0q72lqsv" path="res://Inventory/inventory_ui_pack/ui_3x/slots/slot.png" id="1_x2hje"]
+
+[node name="Settings" type="Control" unique_id=29363351]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1286336367]
+layout_mode = 0
+offset_right = 1130.0
+offset_bottom = 522.0
+texture = ExtResource("1_x2hje")

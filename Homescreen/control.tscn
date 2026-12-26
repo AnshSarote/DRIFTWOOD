@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://dchm17cqf5a0k"]
+
+[ext_resource type="Script" uid="uid://d4hduxg5i1v43" path="res://Homescreen/control.gd" id="1_yw01t"]
+[ext_resource type="Texture2D" uid="uid://bh55gfivqw02p" path="res://assets/buttons/start_button.png" id="2_spyxe"]
+[ext_resource type="Texture2D" uid="uid://fxt7o7rx4kn8" path="res://assets/buttons/setting_button.png" id="3_0f6q0"]
+[ext_resource type="Script" uid="uid://cgjhp5ktk16pb" path="res://Homescreen/play.gd" id="3_gd0wg"]
+[ext_resource type="Texture2D" uid="uid://dy7iubk1mgnt6" path="res://assets/buttons/Quit_button.png" id="4_gd0wg"]
+[ext_resource type="Script" uid="uid://b2hne5ectloli" path="res://Homescreen/settings.gd" id="5_gd0wg"]
+[ext_resource type="Script" uid="uid://du4l1yhciy2lv" path="res://Homescreen/quit.gd" id="5_spyxe"]
+
+[node name="Control" type="Control" unique_id=201803408]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yw01t")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1302257206]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -90.0
+offset_top = -85.0
+offset_right = 90.0
+offset_bottom = 85.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PLAY" type="TextureButton" parent="VBoxContainer" unique_id=1840017522]
+custom_minimum_size = Vector2(180, 170)
+layout_mode = 2
+texture_normal = ExtResource("2_spyxe")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("3_gd0wg")
+
+[node name="SETTINGS" type="TextureButton" parent="VBoxContainer" unique_id=1451517506]
+custom_minimum_size = Vector2(250, 90)
+layout_mode = 2
+texture_normal = ExtResource("3_0f6q0")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("5_gd0wg")
+
+[node name="QUIT" type="TextureButton" parent="VBoxContainer" unique_id=1131097166]
+custom_minimum_size = Vector2(180, 170)
+layout_mode = 2
+texture_normal = ExtResource("4_gd0wg")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("5_spyxe")
+
+[connection signal="button_up" from="VBoxContainer/PLAY" to="." method="_on_texture_button_button_up"]
+[connection signal="button_up" from="VBoxContainer/SETTINGS" to="." method="_on_texture_button_2_button_up"]
