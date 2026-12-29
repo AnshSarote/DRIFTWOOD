@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://fxt7o7rx4kn8"
-path="res://.godot/imported/setting_button.png-2813295e2464125f05393e846322c1ce.ctex"
+uid="uid://b84jgh4bhd1xl"
+path="res://.godot/imported/Background.png-eb18c63152b41e52f5383ba132e9d0b6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/buttons/setting_button.png"
-dest_files=["res://.godot/imported/setting_button.png-2813295e2464125f05393e846322c1ce.ctex"]
+source_file="res://Inventory/inventory_ui_pack/ui_3x/slots/Background.png"
+dest_files=["res://.godot/imported/Background.png-eb18c63152b41e52f5383ba132e9d0b6.ctex"]
 
 [params]
 
