@@ -4,6 +4,14 @@ extends CharacterBody2D
 # Movement settings
 @export var speed: float = 150.0
 
+signal hunger_changed(current: float, max_value: float)
+
+# Hunger settings
+@export var max_hunger: float = 100.0
+@export var hunger_drain_per_second: float = 0.5
+@export var chop_hunger_cost: float = 3.0
+var hunger: float = 100.0
+
 @export var chop_offset: float = 16.0
 
 # Player cutting trees
@@ -29,7 +37,14 @@ func _ready() -> void:
 	sprite.animation_finished.connect(_on_animation_finished)
 	update_chop_area()
 	
-func _physics_process(_delta: float) -> void:
+	hunger = max_hunger
+	hunger_changed.emit(hunger, max_hunger)
+	
+func _physics_process(delta: float) -> void:
+	
+	drain_hunger(hunger_drain_per_second * delta)
+
+	# Returning early stops movement code from overriding the "cutting" animation
 	
 	# Returning early stops movement code from overriding the "cutting" animation
 	if is_chopping:
@@ -89,6 +104,7 @@ func _on_hotbar_item_selected(item: ItemData) -> void:
 
 func start_chop() -> void:
 	is_chopping = true
+	drain_hunger(chop_hunger_cost)
 
 	if abs(facing.x) > abs(facing.y):
 		sprite.flip_h = facing.x < 0
@@ -115,3 +131,16 @@ func _on_animation_finished() -> void:
 	if sprite.animation.begins_with("Cutting_"):
 		is_chopping = false
 		
+
+
+func drain_hunger(amount: float) -> void:
+	var new_hunger := clampf(hunger - amount, 0.0, max_hunger)
+	if new_hunger != hunger:
+		hunger = new_hunger
+		hunger_changed.emit(hunger, max_hunger)
+
+func restore_hunger(amount: float) -> void:
+	var new_hunger := clampf(hunger + amount, 0.0, max_hunger)
+	if new_hunger != hunger:
+		hunger = new_hunger
+		hunger_changed.emit(hunger, max_hunger)

@@ -5,6 +5,9 @@
 [ext_resource type="Resource" uid="uid://dlardj6nr1vut" path="res://Inventory/Inventories/player_inventory.tres" id="2_yw30f"]
 [ext_resource type="PackedScene" uid="uid://baq3ngoy1a7yh" path="res://Inventory/UI/InventoryUI/inventory_ui.tscn" id="3_g1dw6"]
 [ext_resource type="Texture2D" uid="uid://bbon42tqfp5d3" path="res://player/cutting.png" id="3_qjkh3"]
+[ext_resource type="Script" uid="uid://dwbltaqdp84nk" path="res://player/hud.gd" id="6_hg6s5"]
+[ext_resource type="Texture2D" uid="uid://cm2a0gsca2mgy" path="res://Inventory/inventory_ui_pack/ui_3x/bars/Hunger Bar1.PNG" id="6_rgyib"]
+[ext_resource type="Texture2D" uid="uid://dw4jq758h7gxc" path="res://Inventory/inventory_ui_pack/ui_3x/bars/Hunger Bar3.PNG" id="7_hg6s5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i3pqv"]
 size = Vector2(15, 22)
@@ -376,3 +379,15 @@ autoplay = "idle_front"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ChopArea" unique_id=82095234]
 shape = SubResource("CircleShape2D_r6jrc")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=439624054]
+script = ExtResource("6_hg6s5")
+
+[node name="HungerBar" type="TextureProgressBar" parent="HUD" unique_id=2141259466]
+offset_left = 22.999998
+offset_top = 152.99998
+offset_right = 139.4
+offset_bottom = 195.0
+scale = Vector2(3, 3)
+texture_under = ExtResource("7_hg6s5")
+texture_progress = ExtResource("6_rgyib")
