@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://cakjkr6lrw6uy" path="res://assets/Trees/OAK_TREE/oak_tree_1.tscn" id="3_c8hp8"]
 [ext_resource type="PackedScene" uid="uid://rphcqa3s8wsu" path="res://RespawnArea/respawn_area.tscn" id="6_twpu1"]
 [ext_resource type="PackedScene" uid="uid://c8sotdhus3y6g" path="res://DamageArea/damage_area.tscn" id="7_3v5xq"]
+[ext_resource type="PackedScene" uid="uid://bdsec5vtdb7cg" path="res://MainIsland/IslandBoundary/island_boundary.tscn" id="8_j3er4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6erbd"]
 texture = ExtResource("1_gov3a")
@@ -278,6 +279,51 @@ texture = ExtResource("1_gov3a")
 [sub_resource type="TileSet" id="TileSet_rkbax"]
 sources/0 = SubResource("TileSetAtlasSource_6erbd")
 
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_i4ecv"]
+a = Vector2(-152.5, -5)
+b = Vector2(127.5, 0)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_2wida"]
+a = Vector2(-44, -6)
+b = Vector2(256, -82)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_7pbyq"]
+a = Vector2(1, -258)
+b = Vector2(-6, 13)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_8ganw"]
+a = Vector2(-68, -116)
+b = Vector2(7, 0)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_78eui"]
+a = Vector2(11, 5)
+b = Vector2(-375, 2)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_y5gaa"]
+b = Vector2(-55, 31)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_mlfhn"]
+b = Vector2(-163, 26)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_ygbxi"]
+a = Vector2(3, 0)
+b = Vector2(-46, 58)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_n5esr"]
+a = Vector2(1, -12)
+b = Vector2(0, 75)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_q0nid"]
+a = Vector2(2, -11)
+b = Vector2(33, 80)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_aky6t"]
+a = Vector2(6, -10)
+b = Vector2(15, 129)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_6cl8y"]
+b = Vector2(98, 30)
+
 [node name="MainIsland" type="Node2D" unique_id=2048047116]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1235461529]
@@ -289,8 +335,8 @@ tile_set = SubResource("TileSet_rkbax")
 [node name="RespawnArea" parent="." unique_id=837234251 instance=ExtResource("6_twpu1")]
 position = Vector2(391, 377)
 
-[node name="Player" parent="." unique_id=528392891 instance=ExtResource("2_c8hp8")]
-position = Vector2(391, 384)
+[node name="Player" parent="." unique_id=528392891 groups=["player"] instance=ExtResource("2_c8hp8")]
+position = Vector2(392, 377)
 
 [node name="Camera2D2" type="Camera2D" parent="Player" unique_id=361234180]
 position = Vector2(2, -6)
@@ -335,3 +381,69 @@ amount = 5
 
 [node name="DamageArea" parent="." unique_id=1133481376 instance=ExtResource("7_3v5xq")]
 position = Vector2(370, 474)
+
+[node name="IslandBoundary" parent="." unique_id=1363587647 groups=["player"] instance=ExtResource("8_j3er4")]
+position = Vector2(88, 85)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="IslandBoundary" unique_id=593949458]
+position = Vector2(382.5, 487)
+shape = SubResource("SegmentShape2D_i4ecv")
+debug_color = Color(0.14509805, 0.63529414, 0.023529412, 0.41960785)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="IslandBoundary" unique_id=276583632]
+position = Vector2(554, 493)
+shape = SubResource("SegmentShape2D_2wida")
+debug_color = Color(0.14509805, 0.63529414, 0.023529412, 0.41960785)
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="IslandBoundary" unique_id=761076757]
+position = Vector2(818, 398)
+shape = SubResource("SegmentShape2D_7pbyq")
+debug_color = Color(0.14509805, 0.63529414, 0.023529412, 0.41960785)
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="IslandBoundary" unique_id=1796874796]
+position = Vector2(810, 139)
+shape = SubResource("SegmentShape2D_8ganw")
+debug_color = Color(0.14509805, 0.63529414, 0.023529412, 0.41960785)
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="IslandBoundary" unique_id=649259361]
+position = Vector2(732, 18)
+shape = SubResource("SegmentShape2D_78eui")
+debug_color = Color(0.14509805, 0.63529414, 0.023529412, 0.41960785)
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="IslandBoundary" unique_id=144937954]
+position = Vector2(358, 20)
+shape = SubResource("SegmentShape2D_y5gaa")
+debug_color = Color(0.14509805, 0.63529414, 0.023529412, 0.41960785)
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="IslandBoundary" unique_id=478525786]
+position = Vector2(302, 53)
+shape = SubResource("SegmentShape2D_mlfhn")
+debug_color = Color(0.14509805, 0.63529414, 0.023529412, 0.41960785)
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="IslandBoundary" unique_id=555083013]
+position = Vector2(140, 80)
+shape = SubResource("SegmentShape2D_ygbxi")
+debug_color = Color(0.14509805, 0.63529414, 0.023529412, 0.41960785)
+
+[node name="CollisionShape2D9" type="CollisionShape2D" parent="IslandBoundary" unique_id=658360856]
+position = Vector2(92, 150)
+shape = SubResource("SegmentShape2D_n5esr")
+debug_color = Color(0.14509805, 0.63529414, 0.023529412, 0.41960785)
+
+[node name="CollisionShape2D10" type="CollisionShape2D" parent="IslandBoundary" unique_id=83040801]
+position = Vector2(91, 234)
+shape = SubResource("SegmentShape2D_q0nid")
+debug_color = Color(0.14509805, 0.63529414, 0.023529412, 0.41960785)
+
+[node name="CollisionShape2D11" type="CollisionShape2D" parent="IslandBoundary" unique_id=13497881]
+position = Vector2(118, 325)
+shape = SubResource("SegmentShape2D_aky6t")
+debug_color = Color(0.14509805, 0.63529414, 0.023529412, 0.41960785)
+
+[node name="CollisionShape2D12" type="CollisionShape2D" parent="IslandBoundary" unique_id=1924779021]
+position = Vector2(135, 453)
+shape = SubResource("SegmentShape2D_6cl8y")
+debug_color = Color(0.14509805, 0.63529414, 0.023529412, 0.41960785)
+
+[connection signal="body_entered" from="IslandBoundary" to="IslandBoundary" method="_on_body_entered"]
+[connection signal="body_exited" from="IslandBoundary" to="IslandBoundary" method="_on_body_exited"]
