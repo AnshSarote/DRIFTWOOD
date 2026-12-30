@@ -4,6 +4,8 @@ extends StaticBody2D
 @export var max_health: int = 3
 @export var shake_strength: float = 2.0
 @export var hit_flash: bool = true
+@export var drop_scene: PackedScene
+@export var drops: Array[DropEntry] = []
 
 @onready var sprite: Sprite2D = $OakTree2
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
@@ -66,4 +68,19 @@ func chop_down() -> void:
 	fall_tween.tween_property(sprite, "modulate:a", 0.0, 0.35)
 	await fall_tween.finished
 
+	if drop_scene:
+		for entry in drops:
+			if entry == null or entry.item == null:
+				continue
+			if entry.chance <= 0.0 or randf() > entry.chance:
+				continue
+
+			var pickup := drop_scene.instantiate() as ItemPickup
+			pickup.item = entry.item
+			pickup.amount = entry.amount
+			get_parent().add_child(pickup)
+
+			var offset := Vector2(randf_range(-14.0, 14.0), randf_range(-10.0, 10.0))
+			pickup.global_position = collision_shape.global_position + offset
+			
 	queue_free()

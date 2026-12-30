@@ -86,6 +86,8 @@ func _physics_process(delta: float) -> void:
 		start_chop()
 		return
 		
+	if Input.is_action_just_pressed("USE"):
+		use_equipped()
 	
 	# Get movement input
 	var direction = Input.get_vector("LEFT", "RIGHT", "UP", "DOWN")
@@ -126,8 +128,14 @@ func update_chop_area() -> void:
 
 # equip item from inventory
 func use_equipped() -> void:
-	if equipped:
-		equipped.use(self)
+	if equipped == null:
+		return
+	if inventory.count_of(equipped) <= 0:
+		equipped = null
+		return
+	equipped.use(self)
+	if equipped and inventory.count_of(equipped) <= 0:
+		equipped = null
 
 func _on_hotbar_item_selected(item: ItemData) -> void:
 	equipped = item as EquipableData

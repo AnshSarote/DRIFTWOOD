@@ -2,12 +2,29 @@
 
 [ext_resource type="Script" uid="uid://c6jsn1u4memtl" path="res://assets/Trees/OAK_TREE/oak_tree_1.gd" id="1_r6jrc"]
 [ext_resource type="Texture2D" uid="uid://d302s2epsyyuo" path="res://assets/Trees/OAK_TREE/Oak Tree_1.png" id="1_yt853"]
+[ext_resource type="PackedScene" uid="uid://c8p4bx556jdeq" path="res://Inventory/Pickups/item_pickup.tscn" id="2_v6fmv"]
+[ext_resource type="Script" uid="uid://b76i46hhme4rj" path="res://Inventory/Core/drop_entry.gd" id="3_nhrse"]
+[ext_resource type="Resource" uid="uid://dfudi6sg5gu3o" path="res://Inventory/Items/Wood/wood.tres" id="4_nhrse"]
+[ext_resource type="Resource" uid="uid://tqaocw1p2pr" path="res://Inventory/Food/Apple/apple.tres" id="5_nkvvh"]
+
+[sub_resource type="Resource" id="Resource_nkvvh"]
+script = ExtResource("3_nhrse")
+item = ExtResource("4_nhrse")
+amount = 5
+metadata/_custom_type_script = "uid://b76i46hhme4rj"
+
+[sub_resource type="Resource" id="Resource_3fuxj"]
+script = ExtResource("3_nhrse")
+item = ExtResource("5_nkvvh")
+metadata/_custom_type_script = "uid://b76i46hhme4rj"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c8hp8"]
 size = Vector2(7, 9.5)
 
 [node name="Oak_Tree_1" type="StaticBody2D" unique_id=274300481]
 script = ExtResource("1_r6jrc")
+drop_scene = ExtResource("2_v6fmv")
+drops = Array[ExtResource("3_nhrse")]([SubResource("Resource_nkvvh"), SubResource("Resource_3fuxj")])
 
 [node name="OakTree2" type="Sprite2D" parent="." unique_id=1592043974]
 position = Vector2(100, 67)
