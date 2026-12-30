@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://d4ks1of043bl1"]
+
+[ext_resource type="Script" uid="uid://cdhtnd4f6mu5f" path="res://PauseMenu/pause_menu.gd" id="1_au66y"]
+[ext_resource type="Texture2D" uid="uid://0pmgjwl3wgnr" path="res://assets/buttons/RESUME.png" id="1_tfo3q"]
+[ext_resource type="Texture2D" uid="uid://dkv7dugnoaaas" path="res://assets/buttons/SETTING.png" id="2_3pbqp"]
+[ext_resource type="Texture2D" uid="uid://cjvge2xt153qk" path="res://assets/buttons/pause.png" id="2_nmrms"]
+[ext_resource type="Script" uid="uid://r64w6xya2kjb" path="res://PauseMenu/resume_button.gd" id="3_nmrms"]
+[ext_resource type="Texture2D" uid="uid://njohu6ypl4j1" path="res://assets/buttons/MAIN MENU.png" id="3_q8wey"]
+[ext_resource type="Script" uid="uid://2by6gijxg08h" path="res://PauseMenu/settings_button.gd" id="5_8lwni"]
+[ext_resource type="Script" uid="uid://dd3fnnet66xu" path="res://PauseMenu/main_menu_button.gd" id="7_a5bs5"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=1381790929]
+script = ExtResource("1_au66y")
+
+[node name="BackBufferCopy" type="BackBufferCopy" parent="." unique_id=217154603]
+
+[node name="BlurBackground" type="ColorRect" parent="." unique_id=2114055566]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0.2901961)
+
+[node name="PauseButton" type="TextureButton" parent="." unique_id=4230125]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+texture_normal = ExtResource("2_nmrms")
+stretch_mode = 5
+
+[node name="MenuPanel" type="Panel" parent="." unique_id=262503421]
+custom_minimum_size = Vector2(400, 350)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -150.0
+offset_right = 160.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MenuPanel" unique_id=1017166632]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Title" type="Label" parent="MenuPanel/VBoxContainer" unique_id=1001596262]
+custom_minimum_size = Vector2(280, 55)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "	DRIFTWOOD"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="TextureButton" parent="MenuPanel/VBoxContainer" unique_id=1630484876]
+layout_mode = 2
+texture_normal = ExtResource("1_tfo3q")
+stretch_mode = 5
+script = ExtResource("3_nmrms")
+
+[node name="SettingsButton" type="TextureButton" parent="MenuPanel/VBoxContainer" unique_id=248069460]
+layout_mode = 2
+texture_normal = ExtResource("2_3pbqp")
+stretch_mode = 5
+script = ExtResource("5_8lwni")
+
+[node name="MainMenuButton" type="TextureButton" parent="MenuPanel/VBoxContainer" unique_id=1994896562]
+layout_mode = 2
+texture_normal = ExtResource("3_q8wey")
+stretch_mode = 5
+script = ExtResource("7_a5bs5")
+
+[connection signal="button_up" from="MenuPanel/VBoxContainer/ResumeButton" to="." method="_on_resume_button_button_up"]
+[connection signal="button_up" from="MenuPanel/VBoxContainer/MainMenuButton" to="." method="_on_main_menu_button_button_up"]

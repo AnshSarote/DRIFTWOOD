@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://rphcqa3s8wsu" path="res://RespawnArea/respawn_area.tscn" id="6_twpu1"]
 [ext_resource type="PackedScene" uid="uid://c8sotdhus3y6g" path="res://DamageArea/damage_area.tscn" id="7_3v5xq"]
 [ext_resource type="PackedScene" uid="uid://bdsec5vtdb7cg" path="res://MainIsland/IslandBoundary/island_boundary.tscn" id="8_j3er4"]
+[ext_resource type="PackedScene" uid="uid://d4ks1of043bl1" path="res://PauseMenu/pause_menu.tscn" id="9_i4ecv"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6erbd"]
 texture = ExtResource("1_gov3a")
@@ -444,6 +445,8 @@ debug_color = Color(0.14509805, 0.63529414, 0.023529412, 0.41960785)
 position = Vector2(135, 453)
 shape = SubResource("SegmentShape2D_6cl8y")
 debug_color = Color(0.14509805, 0.63529414, 0.023529412, 0.41960785)
+
+[node name="PauseMenu" parent="." unique_id=1381790929 instance=ExtResource("9_i4ecv")]
 
 [connection signal="body_entered" from="IslandBoundary" to="IslandBoundary" method="_on_body_entered"]
 [connection signal="body_exited" from="IslandBoundary" to="IslandBoundary" method="_on_body_exited"]
