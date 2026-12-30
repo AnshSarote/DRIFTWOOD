@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://c8sotdhus3y6g"]
+
+[ext_resource type="Script" uid="uid://1wyn0j4kysef" path="res://DamageArea/damage_area.gd" id="1_cnxbk"]
+[ext_resource type="Texture2D" uid="uid://44nfp04o4gcb" path="res://icon.svg" id="2_klopx"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_twpu1"]
+
+[node name="DamageArea" type="Area2D" unique_id=1133481376]
+script = ExtResource("1_cnxbk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1853308655]
+shape = SubResource("CircleShape2D_twpu1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1369358630]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_klopx")

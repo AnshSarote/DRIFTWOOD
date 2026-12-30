@@ -8,6 +8,8 @@
 [ext_resource type="Script" uid="uid://dwbltaqdp84nk" path="res://player/hud.gd" id="6_hg6s5"]
 [ext_resource type="Texture2D" uid="uid://cm2a0gsca2mgy" path="res://Inventory/inventory_ui_pack/ui_3x/bars/Hunger Bar1.PNG" id="6_rgyib"]
 [ext_resource type="Texture2D" uid="uid://dw4jq758h7gxc" path="res://Inventory/inventory_ui_pack/ui_3x/bars/Hunger Bar3.PNG" id="7_hg6s5"]
+[ext_resource type="Texture2D" uid="uid://3nw7sck42r4g" path="res://Inventory/inventory_ui_pack/ui_3x/bars/bar_frame.png" id="9_8t03j"]
+[ext_resource type="Texture2D" uid="uid://da0uhho181b23" path="res://Inventory/inventory_ui_pack/ui_3x/bars/bar_fill_health.png" id="10_2ieo8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i3pqv"]
 size = Vector2(15, 22)
@@ -391,3 +393,12 @@ offset_bottom = 195.0
 scale = Vector2(3, 3)
 texture_under = ExtResource("7_hg6s5")
 texture_progress = ExtResource("6_rgyib")
+
+[node name="HealthBar" type="TextureProgressBar" parent="HUD" unique_id=1716123886]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 304.0
+offset_bottom = 52.0
+value = 10.0
+texture_under = ExtResource("9_8t03j")
+texture_progress = ExtResource("10_2ieo8")

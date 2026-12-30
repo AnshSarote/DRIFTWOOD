@@ -12,6 +12,19 @@ signal hunger_changed(current: float, max_value: float)
 @export var chop_hunger_cost: float = 3.0
 var hunger: float = 100.0
 
+
+# Health settings
+signal health_changed(current: float, max_value: float)
+signal died
+@export var max_health: float = 100.0
+@export var starve_damage_per_second: float = 2.0
+var health: float = 100.0
+var is_dead: bool = false
+
+# Respawn settings
+@export var respawn_delay: float = 1.5
+var spawn_position: Vector2
+
 @export var chop_offset: float = 16.0
 
 # Player cutting trees
@@ -26,13 +39,18 @@ var facing: Vector2 = Vector2.DOWN
 @onready var inventory_ui: InventoryUI = $InventoryUI
 var equipped: EquipableData
 var is_chopping: bool = false
+const PICKUP_SCENE := preload("res://Inventory/Pickups/item_pickup.tscn")
+var nearby_pickups: Array[ItemPickup] = []
 
 func _ready() -> void:
+	spawn_position = global_position
 	inventory = inventory.duplicate_deep()
 
 	inventory_ui.hotbar_item_selected.connect(_on_hotbar_item_selected)
 
 	inventory_ui.set_inventory(inventory)
+	inventory_ui.pickup_pressed.connect(pick_up)
+	inventory_ui.item_dropped.connect(drop_item)
 	inventory.slots.resize(20)
 	sprite.animation_finished.connect(_on_animation_finished)
 	update_chop_area()
@@ -40,9 +58,21 @@ func _ready() -> void:
 	hunger = max_hunger
 	hunger_changed.emit(hunger, max_hunger)
 	
+	health = max_health
+	health_changed.emit(health, max_health)
+	
 func _physics_process(delta: float) -> void:
 	
+	if is_dead:
+		return
+
 	drain_hunger(hunger_drain_per_second * delta)
+
+	# Starving slowly costs health
+	if hunger <= 0.0:
+		take_damage(starve_damage_per_second * delta)
+		if is_dead:
+			return
 
 	# Returning early stops movement code from overriding the "cutting" animation
 	
@@ -144,3 +174,72 @@ func restore_hunger(amount: float) -> void:
 	if new_hunger != hunger:
 		hunger = new_hunger
 		hunger_changed.emit(hunger, max_hunger)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("PICKUP"):
+		pick_up()
+
+func add_nearby_pickup(pickup: ItemPickup) -> void:
+	nearby_pickups.append(pickup)
+	inventory_ui.set_pickup_available(true)
+
+func remove_nearby_pickup(pickup: ItemPickup) -> void:
+	nearby_pickups.erase(pickup)
+	inventory_ui.set_pickup_available(not nearby_pickups.is_empty())
+
+func pick_up() -> void:
+	if is_dead:
+		return
+	for i in range(nearby_pickups.size() - 1, -1, -1):
+		var pickup := nearby_pickups[i]
+		var before := pickup.amount
+		pickup.collect(inventory)
+		if pickup.amount < before:
+			if pickup.amount == 0:
+				remove_nearby_pickup(pickup)
+			return
+
+func drop_item(item: ItemData, amount: int) -> void:
+	var pickup: ItemPickup = PICKUP_SCENE.instantiate()
+	pickup.item = item
+	pickup.amount = amount
+	get_parent().add_child(pickup)
+	get_parent().move_child(pickup, get_index()) #
+	pickup.global_position = global_position + Vector2(0, 10) # drop at feet
+	
+func take_damage(amount: float) -> void:
+	if is_dead or amount <= 0.0:
+		return
+	health = maxf(health - amount, 0.0)
+	health_changed.emit(health, max_health)
+	if health == 0.0:
+		die()
+
+func heal(amount: float) -> void:
+	if is_dead or amount <= 0.0:
+		return
+	health = minf(health + amount, max_health)
+	health_changed.emit(health, max_health)
+
+func die() -> void:
+	is_dead = true
+	velocity = Vector2.ZERO
+	sprite.stop()
+	died.emit()
+	await get_tree().create_timer(respawn_delay).timeout
+	respawn()
+
+
+func respawn() -> void:
+	global_position = spawn_position
+	facing = Vector2.DOWN
+	update_chop_area()
+	is_chopping = false
+	hunger = max_hunger
+	hunger_changed.emit(hunger, max_hunger)
+	health = max_health
+	health_changed.emit(health, max_health)
+	is_dead = false
+
+func set_respawn_point(point: Vector2) -> void:
+	spawn_position = point

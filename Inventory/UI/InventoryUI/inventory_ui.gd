@@ -6,6 +6,10 @@ const HAND_CURSOR = preload("res://Inventory/inventory_ui_pack/ui_3x/cursors/cur
 const GRAB_CURSOR = preload("res://Inventory/inventory_ui_pack/ui_3x/cursors/cursor_grab.png")
 
 signal hotbar_item_selected(item: ItemData)
+signal pickup_pressed
+signal item_dropped(item: ItemData, amount: int)
+@onready var pickup_button: Button = $PickUpButton
+var _pointer := Vector2.ZERO
 
 @export var slot_scene: PackedScene
 
@@ -23,6 +27,9 @@ var small_grab_cursor: ImageTexture
 
 func _ready() -> void:
 	window.hide()
+	
+	pickup_button.hide()
+	pickup_button.pressed.connect(pickup_pressed.emit)
 
 	small_hand_cursor = resize_cursor(HAND_CURSOR)
 	small_grab_cursor = resize_cursor(GRAB_CURSOR)
@@ -79,6 +86,7 @@ func set_inventory(new_inventory: Inventory) -> void:
 		var slot := slot_scene.instantiate() as SlotUI
 		slot.set_slot_index(i, false)
 		slot.drop_requested.connect(_on_slot_drop_requested)
+		slot.dragged_out.connect(_on_slot_dragged_out)
 		grid.add_child(slot)
 
 	# Create four hotbar slots.
@@ -92,6 +100,7 @@ func set_inventory(new_inventory: Inventory) -> void:
 		var slot := slot_scene.instantiate() as SlotUI
 		slot.set_slot_index(i, true)
 		slot.drop_requested.connect(_on_slot_drop_requested)
+		slot.dragged_out.connect(_on_slot_dragged_out)
 		hotbar.add_child(slot)
 		hotbar_slots.append(slot)
 
@@ -154,3 +163,24 @@ func _on_slot_drop_requested(
 	to_is_hotbar: bool
 ) -> void:
 	inventory.move_slot(from_index, to_index)
+
+# Remember where the mouse or finger was, to know where a drag ended.
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouse:
+		_pointer = event.position
+
+
+func set_pickup_available(available: bool) -> void:
+	pickup_button.visible = available
+
+
+func _on_slot_dragged_out(index: int) -> void:
+	# Letting go on the panel's border or a gap just cancels the drag.
+	if window.visible and window.get_global_rect().has_point(_pointer):
+		return
+	if hotbar.get_global_rect().has_point(_pointer):
+		return
+
+	var stack := inventory.take_slot(index)
+	if stack:
+		item_dropped.emit(stack.item, stack.quantity)

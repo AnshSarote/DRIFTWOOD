@@ -10,6 +10,7 @@ signal drop_requested(
 )
 signal drag_started
 signal drag_ended
+signal dragged_out(index: int)
 
 @onready var icon: TextureRect = $Icon
 @onready var quantity: Label = $Quantity
@@ -18,6 +19,7 @@ signal drag_ended
 var slot_index: int = -1
 var is_hotbar_slot: bool = false
 var stack: ItemStack
+var _is_drag_source: bool = false
 
 
 func _ready() -> void:
@@ -41,8 +43,8 @@ func show_stack(new_stack: ItemStack) -> void:
 
 func set_selected(selected: bool) -> void:
 	selection.visible = selected
-
-
+	
+			
 func _get_drag_data(_at_position: Vector2) -> Variant:
 	if stack == null or slot_index < 0:
 		return null
@@ -54,7 +56,9 @@ func _get_drag_data(_at_position: Vector2) -> Variant:
 	preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 
 	set_drag_preview(preview)
-
+	preview.z_index = 100  
+	_is_drag_source = true
+	
 	drag_started.emit()
 
 	return {
@@ -78,7 +82,10 @@ func _drop_data(_at_position: Vector2, data: Variant) -> void:
 		is_hotbar_slot
 	)
 
-
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_DRAG_END:
 		drag_ended.emit()
+		if _is_drag_source:
+			_is_drag_source = false
+			if not get_viewport().gui_is_drag_successful():
+				dragged_out.emit(slot_index)

@@ -85,6 +85,15 @@ func move_slot(a: int, b: int) -> void:
 	slots[a] = destination
 	slots[b] = source
 	emit_changed()
+
+## Empties a slot and returns what was in it.
+func take_slot(index: int) -> ItemStack:
+	if index < 0 or index >= slots.size() or slots[index] == null:
+		return null
+	var stack := slots[index]
+	slots[index] = null
+	emit_changed()
+	return stack
 	
 func copy() -> Inventory:
 	var result := Inventory.new()

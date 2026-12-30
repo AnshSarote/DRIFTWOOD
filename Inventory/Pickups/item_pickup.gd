@@ -9,12 +9,16 @@ extends Area2D
 func _ready() -> void:
 	if item:
 		sprite.texture = item.icon
-	body_entered.connect(_on_body_entered)
 
 func _on_body_entered(body: Node2D) -> void:
-	var inventory := body.get("inventory") as Inventory
-	if inventory == null:
-		return
+	if body.has_method("add_nearby_pickup"):
+		body.add_nearby_pickup(self)
+
+func _on_body_exited(body: Node2D) -> void:
+	if body.has_method("remove_nearby_pickup"):
+		body.remove_nearby_pickup(self)
+
+func collect(inventory: Inventory) -> void:
 	amount = inventory.add_item(item, amount)
 	if amount == 0:
 		queue_free()
